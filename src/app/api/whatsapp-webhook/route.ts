@@ -165,7 +165,7 @@ function processCommand(text: string, sender: string) {
       return {
         action: 'sold_out',
         product: target,
-        reply: `🔴 Done! *${target.name}* is now marked as *SOLD OUT* on your website.\n\n🌐 View live: craftycottage.ng`
+        reply: `🔴 Done! *${target.name}* is now marked as *SOLD OUT* on your website.\n\n🌐 View live: craftycottage.com.ng`
       }
     }
     return {

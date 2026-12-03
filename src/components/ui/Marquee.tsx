@@ -13,6 +13,12 @@ interface MarqueeItem {
 // Studio client projects only; the founder's employer work appears in Work and About
 const marqueeItems: MarqueeItem[] = [
   {
+    name: 'Crafty Cottage',
+    subtext: 'Hand-Beaded Bags Storefront',
+    tag: 'E-Commerce',
+    icon: <ShoppingBag size={14} className="text-[#0E6247] dark:text-emerald-400" />,
+  },
+  {
     name: 'Project Catalogue',
     subtext: 'Luxury Architecture Showcase',
     tag: 'Real Estate',

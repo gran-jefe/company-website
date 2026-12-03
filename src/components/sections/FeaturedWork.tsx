@@ -9,7 +9,7 @@ import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { orderedProjects, projectData, projectSlug } from '@/data/projects'
 
 // Studio client work not already shown in the hero showcase
-const FEATURED_IDS = ['graffytea', 'romanseries', 'techcompass']
+const FEATURED_IDS = ['craftycottage', 'romanseries', 'techcompass']
 const featured = FEATURED_IDS.map((id) => projectData.find((p) => p.id === id)).filter((p) => p !== undefined)
 
 export function FeaturedWork() {

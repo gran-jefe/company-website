@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ShieldCheck, Zap, Globe, ExternalLink, CheckCircle2, Landmark } from 'lucide-react'
+import { projectData } from '@/data/projects'
 
 interface HeroProject {
   id: string
@@ -140,7 +141,7 @@ export function Hero() {
             <div className="sm:hidden space-y-2">
               <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-dm text-[#2E0E1D] dark:text-[#FFF0E3]">
                 <li className="flex items-center gap-1.5"><Zap size={14} className="text-brand-terra-ink dark:text-[#FF5528]" /> 99/100 speed score</li>
-                <li className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#0E6247] dark:text-emerald-400" /> 17 sites &amp; apps</li>
+                <li className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#0E6247] dark:text-emerald-400" /> {projectData.length} sites &amp; apps</li>
                 <li className="flex items-center gap-1.5"><Globe size={14} className="text-brand-terra-ink dark:text-[#FF5528]" /> Remote, worldwide</li>
               </ul>
               <div className="flex flex-wrap items-center gap-1.5 text-xs font-dm pt-0.5">
@@ -170,7 +171,7 @@ export function Hero() {
                   <ShieldCheck size={14} /> BUILT
                 </div>
                 <div className="mt-1 text-sm font-mono font-extrabold text-[#2E0E1D] dark:text-[#FFF0E3]">
-                  17 sites &amp; apps
+                  {projectData.length} sites &amp; apps
                 </div>
               </div>
 
