@@ -5,10 +5,10 @@ import { Providers } from "./providers";
 export const metadata: Metadata = {
   metadataBase: new URL('https://thegranjefe.com'),
   title: {
-    default: 'Gran Jefe Studio — Websites & Digital Products That Make Brands Impossible to Ignore',
+    default: 'Gran Jefe Studio | Websites, online stores and apps for growing businesses',
     template: '%s | Gran Jefe Studio',
   },
-  description: 'Bespoke creative engineering studio building high-performance web platforms, payment systems, and mobile applications with sub-second speed.',
+  description: 'We build websites, online stores and apps that bring in customers and take orders. Custom-built, fixed quote, reply within 24 hours.',
   keywords: [
     'Gran Jefe',
     'Creative Engineering Studio',
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: 'Gran Jefe Studio — Websites & Digital Products That Make Brands Impossible to Ignore',
-    description: 'Bespoke creative engineering studio building high-performance web platforms, payment systems, and mobile applications with sub-second speed.',
+    title: 'Gran Jefe Studio | Websites, online stores and apps for growing businesses',
+    description: 'We build websites, online stores and apps that bring in customers and take orders. Custom-built, fixed quote, reply within 24 hours.',
     url: 'https://thegranjefe.com',
     siteName: 'Gran Jefe Studio',
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         url: '/projects/projectcatalogue.jpg',
         width: 1200,
         height: 630,
-        alt: 'Gran Jefe Studio — Engineering & Digital Product Showcase',
+        alt: 'Gran Jefe Studio: websites and online stores for growing businesses',
       },
     ],
     locale: 'en_US',
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gran Jefe Studio — Websites & Digital Products That Make Brands Impossible to Ignore',
-    description: 'Bespoke creative engineering studio building high-performance web platforms, payment systems, and mobile applications with sub-second speed.',
+    title: 'Gran Jefe Studio | Websites, online stores and apps for growing businesses',
+    description: 'We build websites, online stores and apps that bring in customers and take orders. Custom-built, fixed quote, reply within 24 hours.',
     creator: '@thegranjefe',
     images: ['/projects/projectcatalogue.jpg'],
   },
@@ -76,7 +76,7 @@ const jsonLd = {
     '@type': 'Person',
     name: 'Adeleke Sherifdeen',
   },
-  description: 'Creative engineering studio building high-performance web platforms, payment systems, and mobile applications with sub-second speed.',
+  description: 'Studio building websites, online stores and apps for growing businesses.',
   areaServed: 'Worldwide',
   sameAs: [
     'https://github.com/granjefe',
@@ -99,7 +99,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
         <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@700,800&display=swap" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

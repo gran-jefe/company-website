@@ -3,8 +3,14 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react'
-import { findProjectBySlug, isLaunched, orderedProjects, projectData, projectSlug } from '@/data/projects'
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react'
+import { Reveal } from '@/components/site/Reveal'
+import { Container, Eyebrow, Section } from '@/components/site/ui'
+import { HeroGlow, ProjectCard } from '@/components/site/sections'
+import { categoryNames } from '@/data/site'
+import { approvedTestimonials } from '@/data/testimonials'
+import { caseStudies } from '@/data/caseStudies'
+import { clientProjects, findProjectBySlug, isLaunched, orderedProjects, projectData, projectSlug } from '@/data/projects'
 
 export function generateStaticParams() {
   return projectData.map((p) => ({ slug: projectSlug(p) }))
@@ -29,122 +35,130 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const index = orderedProjects.findIndex((p) => p.id === project.id)
   const next = orderedProjects[(index + 1) % orderedProjects.length]
   const launched = isLaunched(project)
+  const quote = approvedTestimonials.find((t) => t.projectId === project.id)
+  const similar = clientProjects.filter((p) => p.category === project.category && p.id !== project.id).slice(0, 3)
 
   return (
-    <article className="py-10 md:py-16 text-[#2E0E1D] dark:text-[#FFF0E3]">
-      <div className="max-w-5xl mx-auto px-4 md:px-6">
-        <Link
-          href="/work"
-          className="inline-flex min-h-[44px] items-center gap-2 font-dm text-sm font-semibold text-[#6C4B59] dark:text-[#E6D0C2] hover:text-brand-terra-ink dark:hover:text-brand-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-terra rounded"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          All work
-        </Link>
+    <article>
+      <header className="relative overflow-hidden bg-brand-base pt-[72px] text-brand-cream dark:bg-brand-deep">
+        <HeroGlow />
+        <Container className="relative pt-10 pb-40 lg:pt-14 lg:pb-56">
+          <Link
+            href="/work"
+            className="inline-flex min-h-11 items-center gap-2 rounded text-[15px] font-medium text-brand-cream/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            All work
+          </Link>
+          <Reveal className="mt-6">
+            <Eyebrow tone="dark">{project.founderRole ? 'Built at Mabilla Group' : categoryNames[project.category]}</Eyebrow>
+            <h1 className="mt-5 max-w-[20ch] font-display text-[40px] font-extrabold leading-[1.04] tracking-[-0.03em] text-balance sm:text-5xl lg:text-[60px]">
+              {project.name}
+            </h1>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-brand-cream px-5 text-[15px] font-bold text-brand-base transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream focus-visible:ring-offset-2 focus-visible:ring-offset-brand-base"
+              >
+                {launched ? 'Visit the live site' : 'Open the preview'}
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+              <span className="text-[15px] text-brand-cream/70">{project.domain}</span>
+            </div>
+          </Reveal>
+        </Container>
+      </header>
 
-        <header className="mt-6">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#7A4A38] dark:text-[#B88E7D]">
-            {project.categoryLabel}
-          </p>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-syne font-extrabold tracking-tight leading-tight">{project.name}</h1>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-brand-terra hover:bg-[#B82A00] px-5 font-dm text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-terra focus-visible:ring-offset-2"
-            >
-              {launched ? 'Visit the live site' : 'Open the preview'}
-              <ExternalLink size={15} aria-hidden="true" />
-            </a>
-            <span className="font-mono text-xs text-[#7A4A38] dark:text-[#B88E7D]">{project.domain}</span>
+      {/* Screenshot overlaps the dark band, then the story continues on the light page */}
+      <Container className="relative -mt-32 lg:-mt-44">
+        <div className="overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-lift">
+          <div className="relative aspect-[16/10]">
+            <ViewTransition name={`project-${project.id}`} share="project-morph">
+              <Image src={project.imagePath} alt={`${project.name} website, home page`} fill preload sizes="(max-width: 1200px) 100vw, 1136px" className="object-cover object-top" />
+            </ViewTransition>
           </div>
-        </header>
-
-        <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[20px] border border-[#EAD3C4] dark:border-[#EAD3C4]/15 bg-[#1D0E17]">
-          <ViewTransition name={`project-${project.id}`} share="project-morph">
-            <Image
-              src={project.imagePath}
-              alt={`${project.name} screenshot`}
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover object-top"
-            />
-          </ViewTransition>
         </div>
+      </Container>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div className="space-y-6">
-            <p className="font-dm text-base md:text-lg leading-relaxed text-[#5A3846] dark:text-[#E6D0C2]">{project.summary}</p>
-
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <Reveal>
+            <h2 className="font-display text-[28px] font-bold leading-tight text-ink">The project</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">{project.summary}</p>
+            {caseStudies[project.id] && (
+              <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+                <div className="rounded-[14px] bg-surface-alt p-6">
+                  <dt className="text-sm font-bold uppercase tracking-wide text-brand-terra-ink">The challenge</dt>
+                  <dd className="mt-2 text-[17px] leading-relaxed text-ink">{caseStudies[project.id].challenge}</dd>
+                </div>
+                <div className="rounded-[14px] bg-surface-alt p-6">
+                  <dt className="text-sm font-bold uppercase tracking-wide text-ink-soft">What changed</dt>
+                  <dd className="mt-2 text-[17px] leading-relaxed text-ink">{caseStudies[project.id].outcome}</dd>
+                </div>
+              </dl>
+            )}
             {project.founderRole && (
-              <p className="flex items-start gap-2.5 rounded-xl border border-[#EAD3C4] dark:border-[#EAD3C4]/15 bg-[#FAF0E6] dark:bg-[#1D0E17] p-4 font-dm text-sm leading-relaxed text-[#5A3846] dark:text-[#E6D0C2]">
-                <ShieldCheck size={16} className="mt-0.5 shrink-0 text-brand-terra-ink" aria-hidden="true" />
-                <span>
-                  <strong className="text-[#2E0E1D] dark:text-[#FFF0E3]">Founder experience.</strong> Built by Adeleke Sherifdeen as {project.founderRole} at Mabilla Group. Shown to illustrate payments expertise, not as a Gran Jefe client project.
-                </span>
+              <p className="mt-6 rounded-[14px] border border-line bg-surface-alt p-5 text-[15px] leading-relaxed text-ink-soft">
+                <strong className="text-ink">Founder experience.</strong> Built by Adeleke Sherifdeen as {project.founderRole} at Mabilla Group. Shown to illustrate payments expertise, not as a studio client project.
               </p>
             )}
-
-            {!launched && (
-              <p className="font-dm text-sm text-amber-800 dark:text-amber-300">
-                Built and running on a preview link, not yet launched on its own domain.
-              </p>
+            {!launched && <p className="mt-6 text-[15px] text-ink-soft">Finished build on a preview link, not yet launched on its own domain.</p>}
+            {quote && (
+              <figure className="mt-10 border-l-4 border-brand-terra pl-6">
+                <blockquote className="font-display text-2xl font-bold leading-snug text-ink">&ldquo;{quote.quote}&rdquo;</blockquote>
+                <figcaption className="mt-3 text-[15px] text-ink-soft">{quote.author}</figcaption>
+              </figure>
             )}
-          </div>
-
-          <aside className="space-y-6">
-            <div>
-              <h2 className="font-syne text-lg font-bold">What we delivered</h2>
-              <ul className="mt-3 space-y-2.5">
-                {project.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5 font-dm text-sm">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-terra-ink" aria-hidden="true" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="font-syne text-lg font-bold">Built with</h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-lg border border-[#EAD3C4] dark:border-[#EAD3C4]/15 bg-[#FAF0E6] dark:bg-[#1D0E17] px-3 py-1 font-mono text-xs text-[#6C4B59] dark:text-[#E6D0C2]"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="font-display text-xl font-bold text-ink">What we built</h2>
+            <ul className="mt-4 space-y-3">
+              {project.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-3 text-[17px] text-ink">
+                  <Check size={20} className="mt-0.5 shrink-0 text-brand-teal" aria-hidden="true" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <h2 className="mt-10 text-sm font-bold text-ink-soft">Built with</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {project.stack.map((t) => (
+                <li key={t} className="rounded-full border border-line px-3 py-1 text-[13px] text-ink-soft">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
-        <nav aria-label="More work" className="mt-14 grid gap-4 border-t border-[#EAD3C4] dark:border-[#EAD3C4]/15 pt-8 sm:grid-cols-2">
+        <nav aria-label="Keep exploring" className="mt-20 border-t border-line pt-10">
           <Link
             href={`/work/${projectSlug(next)}`}
-            className="group rounded-[14px] border border-[#EAD3C4] dark:border-[#EAD3C4]/15 p-5 transition-colors hover:border-brand-terra/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-terra"
+            className="group flex min-h-11 items-center justify-between gap-6 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-terra-ink"
           >
-            <span className="font-mono text-xs text-[#7A4A38] dark:text-[#B88E7D]">Next project</span>
-            <span className="mt-1 flex items-center justify-between gap-3 font-syne text-lg font-bold">
-              {next.name}
-              <ArrowRight size={18} className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            <span>
+              <span className="block text-sm font-medium text-ink-soft">Next project</span>
+              <span className="mt-1 block font-display text-3xl font-bold text-ink sm:text-4xl">{next.name}</span>
             </span>
-          </Link>
-          <Link
-            href="/contact"
-            className="group rounded-[14px] bg-[#2E0E1D] dark:bg-[#FFF0E3] p-5 text-[#FFF0E3] dark:text-[#2E0E1D] transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-terra focus-visible:ring-offset-2"
-          >
-            <span className="font-mono text-xs opacity-80">Have something similar in mind?</span>
-            <span className="mt-1 flex items-center justify-between gap-3 font-syne text-lg font-bold">
-              Start a project
-              <ArrowRight size={18} className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </span>
+            <ArrowRight size={32} aria-hidden="true" className="shrink-0 text-brand-terra-ink transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </nav>
-      </div>
+      </Section>
+
+      {similar.length > 0 && (
+        <Section tone="alt">
+          <h2 className="font-display text-[28px] font-bold text-ink">More {categoryNames[project.category].toLowerCase()} work</h2>
+          <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {similar.map((p) => (
+              <li key={p.id}>
+                <ProjectCard project={p} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </article>
   )
 }
