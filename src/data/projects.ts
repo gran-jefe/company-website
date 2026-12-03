@@ -359,3 +359,16 @@ export const orderedProjects: RealProject[] = [
   ...projectData.filter((p) => !p.founderRole),
   ...projectData.filter((p) => p.founderRole),
 ]
+
+export const projectById = (id: string) => {
+  const project = projectData.find((p) => p.id === id)
+  if (!project) throw new Error(`Unknown project id: ${id}`)
+  return project
+}
+
+// Studio client work only (the founder's Mabilla Group work is shown separately as experience)
+export const clientProjects = projectData.filter((p) => !p.founderRole)
+export const experienceProjects = projectData.filter((p) => p.founderRole)
+
+// Homepage order agreed in design-ref/UPGRADE_PLAN.md
+export const selectedWorkIds = ['craftycottage', 'shesandhers', 'projectcatalogue', 'graffytea', 'bexterybites', 'techcompass_landing']

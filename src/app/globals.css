@@ -32,6 +32,34 @@
 /* Terra for text: darker on cream, brighter on plum so small copy clears WCAG AA (4.5:1) */
 @theme inline {
   --color-brand-terra-ink: var(--terra-ink);
+  /* Semantic surfaces for the marketing site (see design-ref/DESIGN_SPEC.md) */
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+}
+
+@theme {
+  --font-display: 'Cabinet Grotesk', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --shadow-lift: 0 12px 32px -12px rgb(46 14 29 / 0.18);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --surface: #FFF0E3;
+  --surface-alt: #FAF0E6;
+  --ink: #2E0E1D;
+  --ink-soft: #5A3846;
+  --line: #EAD3C4;
+}
+.dark {
+  --surface: #11070D;
+  --surface-alt: #1A0B13;
+  --ink: #FFF0E3;
+  --ink-soft: #E6D0C2;
+  --line: rgb(234 211 196 / 0.15);
 }
 
 :root { --terra-ink: #C42C00; }

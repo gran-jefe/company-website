@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
     // Enables React <ViewTransition> for page crossfades and project image morphs
     viewTransition: true,
   },
+  async redirects() {
+    // Old routes from before the redesign (prices removed; services merged into packages)
+    return [
+      { source: '/pricing', destination: '/packages', permanent: true },
+      { source: '/services', destination: '/packages', permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [

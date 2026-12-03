@@ -1,23 +1,27 @@
 import { ViewTransition } from 'react'
-import { Navbar } from '@/components/layout/Navbar'
-import { Footer } from '@/components/layout/Footer'
-import { InteractiveCanvas } from '@/components/ui/InteractiveCanvas'
+import { SiteNav } from '@/components/site/SiteNav'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { ClosingCta } from '@/components/site/sections'
 
-// Shared shell for the marketing pages. Page content crossfades between routes
-// while the header stays put (see the view transition rules in globals.css).
+// Shared shell for the marketing pages. Every page opens on a dark band (the nav sits on it),
+// and every page ends with the same closing call to action (spec §5.9).
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen bg-[#FFF0E3] dark:bg-[#11070D] text-[#2E0E1D] dark:text-[#FFF0E3] selection:bg-brand-terra selection:text-white transition-colors duration-300">
-      <InteractiveCanvas />
-
-      <Navbar />
-
+    <div className="relative min-h-screen overflow-x-clip bg-surface text-ink selection:bg-brand-terra selection:text-white">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[10px] focus:bg-brand-cream focus:px-4 focus:py-3 focus:font-bold focus:text-brand-base"
+      >
+        Skip to content
+      </a>
+      <SiteNav />
       <ViewTransition default="page-fade">
-        {/* Scroll margin clears the sticky header when Next scrolls a new page into view */}
-        <main className="relative z-10 flex-1 [&>*]:scroll-mt-32">{children}</main>
+        <main id="main" className="relative">
+          {children}
+          <ClosingCta />
+        </main>
       </ViewTransition>
-
-      <Footer />
+      <SiteFooter />
     </div>
   )
 }
