@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react'
 import { Reveal } from './Reveal'
 import { BrowserFrame } from './BrowserFrame'
+import { stepVisuals } from './StepVisuals'
 import { Container, PrimaryButton, Section, SectionHeading, TextLink, Eyebrow } from './ui'
 import { categoryNames, faqs, offers, primaryCta, steps, whatsappLink } from '@/data/site'
 import { approvedTestimonials } from '@/data/testimonials'
@@ -115,15 +116,13 @@ export function HowItWorks() {
       </Reveal>
       <ol className="mt-14 grid gap-6 md:grid-cols-3">
         {steps.map((s, i) => {
-          const p = projectById(s.projectId)
+          const Visual = stepVisuals[s.visual]
           return (
             <Reveal as="li" key={s.title} delay={i * 0.08}>
               <article className="group h-full overflow-hidden rounded-[20px] bg-white shadow-lift ring-1 ring-black/5 transition-transform duration-200 ease-out hover:-translate-y-1 dark:bg-[#1A0B13] dark:ring-white/10">
-                {/* Screenshot is taller than its panel so it reads as a device peeking out; it rises on hover */}
+                {/* Mock-up of the moment each step describes; it peeks out of its panel and rises on hover */}
                 <div className={`relative h-[240px] overflow-hidden px-6 pt-8 ${panelTints[i]}`}>
-                  <div className="relative mx-auto h-[260px] max-w-[320px] overflow-hidden rounded-t-[14px] border-[5px] border-b-0 border-white shadow-lift transition-transform duration-500 ease-soft group-hover:-translate-y-2">
-                    <Image src={p.imagePath} alt="" fill sizes="320px" className="object-cover object-top" />
-                  </div>
+                  <Visual />
                 </div>
                 <div className="px-6 pb-8 pt-6">
                   <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-brand-terra-ink">Step {String(i + 1).padStart(2, '0')}</p>
