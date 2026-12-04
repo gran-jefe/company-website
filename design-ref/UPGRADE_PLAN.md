@@ -25,7 +25,10 @@ Goal: the company site is both a portfolio and a storefront. It should feel prem
 ## Homepage order
 1. Hero: one headline, one supporting line, "Get a custom quote" + "View our work", one real phone screenshot.
 2. Offers (outcome-led, no prices): Online store, Business website, Web & mobile apps.
-3. How it works: Step 01-03 with screenshots.
+3. How it works: Step 01-03, each with a custom visual of that moment (NOT client project screenshots, those belong only in Selected work):
+   - 01 Tell us about your business: chat mock-up on a phone.
+   - 02 We design, you review: design draft with feedback notes.
+   - 03 Launch and get customers: live site with a "New order received" notification.
 4. Selected work: CraftyCottage, She's & Hers, Project Catalogue, Graffy Tea, Bextery Bites, TechCompass.
 5. Testimonials.
 6. Experience strip: NHC UK and Celergate (built at Mabilla Group).

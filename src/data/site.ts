@@ -66,17 +66,17 @@ export const steps = [
   {
     title: 'Tell us about your business',
     body: 'Fill in a short form or send a WhatsApp message. What you sell, who buys it, and what you want the site to do.',
-    projectId: 'graffytea',
+    visual: 'chat',
   },
   {
     title: 'Get a plan and quote',
     body: 'We reply within 24 hours with a clear plan, a timeline and a fixed quote. No obligation.',
-    projectId: 'techcompass',
+    visual: 'plan',
   },
   {
     title: 'We build, you approve, we launch',
     body: 'You see progress as we go and approve every page before it goes live. We stay on hand after launch.',
-    projectId: 'craftycottage',
+    visual: 'launch',
   },
 ] as const
 
